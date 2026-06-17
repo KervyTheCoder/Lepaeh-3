@@ -1,0 +1,8 @@
+{
+  "name": "Lead Haiti Landing Page",
+  "description": "Landing page for Lead Haiti organization with a specific structure and hero section.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Inter:wght=400;500;600;700&family=Playfair+Display:wght=400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Lato", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-handwritten: "Great Vibes", cursive;
+  --font-lato: "Lato", sans-serif;
+  --font-signature: "Dancing Script", cursive;
+}
+
+body {
+  @apply bg-white text-gray-900 transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-[#030712] text-gray-100;
+}
+
+/* Modern clear transition states without raw box outlines */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Luxury title decorative signature red line under each h2 */
+.luxury-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #00209F;
+  position: relative;
+  text-align: center;
+}
+
+.dark .luxury-title {
+  color: #ffffff;
+}
+
+.luxury-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background-color: #E31837;
+  margin: 15px auto 0 auto;
+}
+
+.luxury-title-left {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #00209F;
+  position: relative;
+  text-align: left;
+}
+
+.dark .luxury-title-left {
+  color: #ffffff;
+}
+
+.luxury-title-left::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background-color: #E31837;
+  margin-top: 15px;
+}
+
+.luxury-title.text-white,
+.luxury-title-left.text-white {
+  color: #ffffff;
+}
+
+.no-outline-hover,
+.no-outline-hover:hover,
+.no-outline-hover * {
+  outline: none !important;
+}
+
+/* Luxurious glassmorphic scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 138, 0.05); /* Hidden or extremely faint by default */
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reveal refined deep blue thumb on container hover */
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 138, 0.35); /* Deep blue with glassmorphic transparency */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-clip: padding-box;
+}
+
+/* Logo red accent highlight when hovering directly on the scrollbar handle */
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(227, 24, 55, 0.8) !important;
+}
+
+/* Firefox support */
+@supports (scrollbar-width: thin) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(30, 58, 138, 0.05) transparent;
+    transition: scrollbar-color 0.4s ease;
+  }
+  *:hover {
+    scrollbar-color: rgba(30, 58, 138, 0.35) transparent;
+  }
+}
+
+/* Splash Screen Shimmer Animation */
+.shimmer-mask {
+  mask-image: url('https://i.postimg.cc/9fhn58tK/447983.png');
+  -webkit-mask-image: url('https://i.postimg.cc/9fhn58tK/447983.png');
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-position: center;
+  -webkit-mask-position: center;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+@keyframes luxury-shimmer {
+  0% { transform: translateX(-200%) skewX(-20deg); }
+  100% { transform: translateX(200%) skewX(-20deg); }
+}
+
+.animate-luxury-shimmer {
+  animation: luxury-shimmer 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0px rgba(227, 24, 55, 0);
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(227, 24, 55, 0.4);
+    transform: scale(1.02) translateZ(0);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s infinite ease-in-out;
+}
+
+.card-glow {
+  position: relative;
+  z-index: 1;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at center, 
+    rgba(0, 33, 71, 0.15) 0%, 
+    rgba(227, 24, 55, 0.12) 40%, 
+    transparent 70%);
+  opacity: 0.12;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.card-glow:hover::before {
+  opacity: 0.22;
+}
+
+
+

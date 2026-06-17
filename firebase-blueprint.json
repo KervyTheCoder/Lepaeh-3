@@ -1,0 +1,236 @@
+// firebase-blueprint.json - This is a blueprint of the Firestore schema.
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user profile in the application.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "age": { "type": "number" },
+        "occupation": { "type": "string" },
+        "department": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin", "provider"] },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["firstName", "lastName", "email", "role"]
+    },
+    "Partner": {
+      "title": "Partner",
+      "description": "An organizational partner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "impactDescription": { "type": "string" },
+        "featuredProject": { "type": "string" },
+        "type": { "type": "string", "enum": ["strategic", "ecosystem"] },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["name", "logoUrl", "type"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Item",
+      "description": "A photo in the impact gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "size": { "type": "string" },
+        "speed": { "type": "number" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["title", "image", "category"]
+    },
+    "MediaItem": {
+      "title": "Media Item",
+      "description": "A press release or media coverage entry.",
+      "type": "object",
+      "properties": {
+        "mediaName": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["mediaName", "title", "mediaType"]
+    },
+    "OfficialAnnouncement": {
+      "title": "Official Announcement",
+      "description": "An official administrative announcement.",
+      "type": "object",
+      "properties": {
+        "refCode": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "statusLabel": { "type": "string" },
+        "priority": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["refCode", "category", "subject", "statusLabel", "priority"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "A full-length article or editorial post.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "content": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "readTime": { "type": "string" },
+        "size": { "type": "string", "enum": ["large", "medium", "small"] },
+        "isNew": { "type": "boolean" },
+        "author": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["title", "content", "category"]
+    },
+    "Training": {
+      "title": "Training",
+      "description": "A training or educational program.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "string" },
+        "modules": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "benefits": { "type": "array", "items": { "type": "string" } },
+        "bannerUrl": { "type": "string" },
+        "registrationLink": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "memories": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["title", "description", "status"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A departmental task or directive.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "department": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Basse", "Moyenne", "Haute"] },
+        "progress": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "department", "priority", "progress", "dueDate", "createdAt"]
+    },
+    "TaskUpdate": {
+      "title": "TaskUpdate",
+      "description": "A log entry for a task progress update.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "userName": { "type": "string" },
+        "explanation": { "type": "string" },
+        "progress": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "taskId", "userName", "explanation", "progress", "createdAt"]
+    },
+    "Pillar": {
+      "title": "Pillar",
+      "description": "A departmental pillar head (Chef de Département).",
+      "type": "object",
+      "properties": {
+        "pillarName": { "type": "string" },
+        "departmentName": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["pillarName", "description", "departmentName", "imageUrl"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Whitelisted administrator email and optional secondary passcode.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "Whitelisted admins"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Departmental organization tasks",
+      "sub-collections": {
+        "updates": {
+          "schema": "TaskUpdate",
+          "description": "Logs of status changes"
+        }
+      }
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/partners/{partnerId}": {
+      "schema": "Partner",
+      "description": "Organization partners"
+    },
+    "/gallery/{photoId}": {
+      "schema": "GalleryItem",
+      "description": "Impact gallery photos"
+    },
+    "/lepaeh_in_the_media/{mediaId}": {
+      "schema": "MediaItem",
+      "description": "Press and media coverage"
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Full articles and editorials"
+    },
+    "/official_announcements/{announcementId}": {
+      "schema": "OfficialAnnouncement",
+      "description": "Official institutional announcements"
+    },
+    "/trainings/{trainingId}": {
+      "schema": "Training",
+      "description": "Active training programs"
+    },
+    "/archived_trainings/{archiveId}": {
+      "schema": "Training",
+      "description": "Past completed training programs"
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Agenda events"
+    },
+    "/departments/{deptId}": {
+      "schema": "object",
+      "description": "Organizational departments"
+    },
+    "/pillars/{pillarId}": {
+      "schema": "Pillar",
+      "description": "Departmental pillars (Chefs de Département)"
+    }
+  }
+}
